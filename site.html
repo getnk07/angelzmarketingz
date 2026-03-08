@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angelz Marketingz</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" relstylesheet>
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body{ background:#0a0a0a; color:white; overflow-x:hidden; }
+.container{ width:90%; max-width:1100px; margin:auto; }
+header{ display:flex; justify-content:space-between; align-items:center; padding:25px 0; }
+.logo{ font-size:22px; font-weight:700; color:#ff1e1e; }
+nav a, nav .contact-btn{ text-decoration:none; font-size:14px; }
+/* New Top Right Button */
+nav .contact-btn{ background:#ff1e1e; color:white; padding:10px 20px; border-radius:25px; font-weight:600; transition: background 0.3s ease; }
+nav .contact-btn:hover{ background:#ff4b4b; }
+/* HERO */
+.hero{ height:90vh; display:flex; align-items:center; justify-content:center; text-align:center; position:relative; overflow:hidden; }
+/* Floating Angel Animation */
+.angelmoney{ position:absolute; width:150px; animation:float 6s ease-in-out infinite, glowPulse 2s ease-in-out infinite; }
+.angelmoney.hero-right{ top:30%; right:5%; }
+.angelmoney.services-left{ top:50%; left:5%; transform:scaleX(1) rotateY(180deg); }
+.angelmoney.contact-right{ top:50%; right:5%; transform:scaleX(-1); }
+@keyframes float{
+  0%{ transform: translateY(0); }
+  50%{ transform: translateY(-20px); }
+  100%{ transform: translateY(0); }
+}
+@keyframes glowPulse{
+  0%{ filter: drop-shadow(0 0 10px #ff1e1e); }
+  50%{ filter: drop-shadow(0 0 40px #ff1e1e); }
+  100%{ filter: drop-shadow(0 0 10px #ff1e1e); }
+}
+.hero h1{ font-size:52px; margin-bottom:20px; }
+.hero span{ color:#ff1e1e; }
+.hero p{ color:#bbb; max-width:600px; margin:auto; margin-bottom:35px; }
+.btn{ display:inline-block; padding:14px 30px; background:#ff1e1e; border-radius:6px; text-decoration:none; color:white; font-weight:600; }
+section{ padding:90px 0; position:relative; }
+.section-title{ text-align:center; font-size:32px; margin-bottom:40px; }
+.services{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px; }
+.service-card{ background:#141414; padding:30px; border-radius:10px; border:1px solid #1f1f1f; }
+.service-card h3{ color:#ff1e1e; margin-bottom:15px; }
+.about{ text-align:center; max-width:700px; margin:auto; color:#bbb; }
+.contact{ max-width:600px; margin:auto; }
+.contact form{ display:flex; flex-direction:column; gap:15px; margin-top:30px; }
+input,textarea{ padding:12px; background:#141414; border:none; border-radius:6px; color:white; }
+textarea{ height:120px; }
+.contact-info{ text-align:center; margin-top:30px; color:#bbb; }
+.thankyou-message{ display:none; text-align:center; color:#ff1e1e; margin-top:20px; font-weight:600; }
+footer{ text-align:center; padding:40px 0; border-top:1px solid #1a1a1a; margin-top:60px; color:#777; }
+@media(max-width:900px){ .angelmoney{ display:none; } .hero h1{ font-size:36px; } }
+</style>
+<script>
+function handleFormSubmit(event){
+  event.preventDefault();
+  const form = event.target;
+  fetch(form.action, {
+    method: form.method,
+    body: new FormData(form),
+    headers: { 'Accept': 'application/json' }
+  }).then(response=>{
+    if(response.ok){
+      document.querySelector('.thankyou-message').style.display='block';
+      form.reset();
+    }else{
+      alert('Oops! There was a problem.');
+    }
+  }).catch(error=>alert('Oops! There was a problem.'));
+}
+</script>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">Angelz Marketingz</div>
+<nav> 
+<a href="#contact" class="contact-btn">Contact Us</a>
+</nav>
+</header>
+</div>
+<section class="hero">
+<img src="Angel_money.png" class="angelmoney hero-right" alt="Floating Angel Money">
+<div class="container">
+<h1>Your Brand. <span>Our Wings.</span></h1>
+<p> Angelz Marketingz helps brands grow using powerful paid advertising. We create high-performing Meta and TikTok ad campaigns that bring real customers. </p>
+<a class="btn" href="#contact">Work With Us</a>
+</div>
+</section>
+<section id="services">
+<img src="Angel_money.png" class="angelmoney services-left" alt="Floating Angel Money Left">
+<div class="container">
+<h2 class="section-title">What We Do</h2>
+<div class="services">
+<div class="service-card"> <h3>Meta Ads</h3> <p>Facebook and Instagram campaigns that generate real sales and leads.</p> </div>
+<div class="service-card"> <h3>TikTok Ads</h3> <p>Creative ad campaigns built to capture attention and convert viewers.</p> </div>
+<div class="service-card"> <h3>Ad Strategy</h3> <p>Complete advertising strategies designed to scale brands.</p> </div>
+</div>
+</div>
+</section>
+<section id="about">
+<div class="container">
+<h2 class="section-title">Why Angelz Marketingz</h2>
+<p class="about"> Angelz Marketingz helps local businesses, e-commerce brands and startups grow through powerful paid advertising strategies. </p>
+</div>
+</section>
+<section id="contact">
+<img src="Angel_money.png" class="angelmoney contact-right" alt="Floating Angel Money Right">
+<div class="container contact">
+<h2 class="section-title">Contact Us</h2>
+<form action="https://formspree.io/f/xaqpnaaj" method="POST" onsubmit="handleFormSubmit(event)">
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="email" name="email" placeholder="Your Email" required>
+<textarea name="message" placeholder="Tell us about your business..." required></textarea>
+<button class="btn" type="submit">Send Message</button>
+</form>
+<p class="thankyou-message">Thank you! Your message has been sent.</p>
+<div class="contact-info">
+<p>Email: angelzmarketingz@gmail.com</p>
+<p>Phone: +359 878521443</p>
+<p> <a style="color:#ff1e1e;text-decoration:none;" href="https://wa.me/359878521443"> Chat on WhatsApp </a> </p>
+</div>
+</div>
+</section>
+<footer> Angelz Marketingz © 2026 </footer>
+</body>
+</html>
